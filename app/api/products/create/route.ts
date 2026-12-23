@@ -1,0 +1,30 @@
+import { authOptions } from "@/lib/auth";
+import { connectToDatabase } from "@/lib/db";
+import { getServerSession } from "next-auth";
+import { NextRequest, NextResponse } from "next/server";
+import Product from "@/models/Product";
+
+export async function POST(req: NextRequest) {
+  try {
+    const session = await getServerSession(authOptions);
+    if (!session?.user.id)
+      return NextResponse.json({ error: "Not Authenticated" }, { status: 401 });
+    await connectToDatabase();
+    let body;
+    body = await req.json();
+    const saved = await Product.create({
+      sellerId: session.user.id,
+      name: body.name,
+      description: body.description,
+      deliveryInDays: body.deliveryInDays,
+      category: body.category,
+      options: body.options,
+      variants: body.variants,
+      allImages: body.allImages,
+    });
+    return NextResponse.json({ product: saved }, { status: 201 });
+  } catch (error: any) {
+    console.error("Product create error:", error);
+    return NextResponse.json({ error: error.message || "Product creation failed" },{ status: 500 },);
+  }
+}
