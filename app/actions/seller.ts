@@ -69,3 +69,28 @@ export async function SetPassword(id: string, prevState: PasswordState, formData
     return { errors: {}, error: "Server error, try later..." };
   }
 }
+
+
+export type EmailErrors = {
+  email?: string;
+}
+export type EmailState = {
+  errors?: EmailErrors;
+  success?: string;
+  error?: string;
+}
+
+export async function ForgotPassword(prevState: EmailState, formData: FormData): Promise<EmailState>{
+  const email = formData.get('email');
+  const errors: EmailErrors = {};
+  if(!email) errors.email = 'Email is required';
+  if(Object.keys(error).length > 0) return { errors };
+  try {
+    const res = await axios.post(`${process.env.NEXT_PUBLIC_BASE_URL}/api/seller/forgot-password`,{ email },{ validateStatus: () => true });
+    if (res.data?.success) return { errors: {}, success: res.data.message };
+    return { errors: {}, error: res.data?.error || "Something went wrong" };
+  } catch (error) {
+    console.log('Server Action Error', error);
+    return { errors: {}, error: "Something went wrong. Try again later." };
+  }
+}
