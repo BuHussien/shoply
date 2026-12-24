@@ -8,13 +8,14 @@ import Image from "next/image";
 import Link from "next/link";
 import ProductListButtons from "@/components/seller/product/ProductListButtons";
 import ProductListPagination from "@/components/seller/product/ProductListPagination";
+import { Suspense } from "react";
 
 type Props = {
   searchParams?: {
     page?: string;
   };
 };
-export default async function ProductsPage({ searchParams }: Props) {
+async function ProductsList({ searchParams }: Props) {
   const PAGE_SIZE = 10;
   const resolvedSearchParams = await searchParams;
   const page = Math.max(1, parseInt(resolvedSearchParams?.page || "1", 10));
@@ -69,7 +70,9 @@ export default async function ProductsPage({ searchParams }: Props) {
                   </td>
                   <td className="p-2 align-middle border">
                     <p className="text-lg font-extrabold">{p.category?.main}</p>
-                    <p className="text-sm">{p.category?.sub ? ` / ${p.category.sub}` : ""}</p>
+                    <p className="text-sm">
+                      {p.category?.sub ? ` / ${p.category.sub}` : ""}
+                    </p>
                   </td>
                   <td className="p-2 align-middle text-sm border">
                     {variants.length > 0 ? (
@@ -173,5 +176,12 @@ export default async function ProductsPage({ searchParams }: Props) {
         <ProductListPagination page={page} totalPages={totalPages} />
       </div>
     </div>
+  );
+}
+export default async function ProductsPage({ searchParams }: Props) {
+  return (
+    <Suspense fallback={<div className="p-6">Loading products…</div>}>
+      <ProductsList searchParams={searchParams} />
+    </Suspense>
   );
 }

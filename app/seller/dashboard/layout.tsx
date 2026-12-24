@@ -28,7 +28,9 @@ export default function SellerDashboardLayout({ children }: { children: ReactNod
       </header>
       <div className="flex flex-1 overflow-hidden">
         <div className="h-full flex-none">
-          <Leftbar menuItems={menuItems} />
+          <Suspense fallback={<aside className="w-64 h-full bg-white border-r shadow-sm p-4" />}>
+            <Leftbar menuItems={menuItems} />
+          </Suspense>
         </div>
         <main className="flex-1 h-full overflow-y-auto p-6 bg-gray-50">
           <Suspense fallback={<p>Loading…</p>}>{children}</Suspense>
