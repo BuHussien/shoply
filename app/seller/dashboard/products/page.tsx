@@ -63,15 +63,15 @@ export default async function ProductsPage({ searchParams }: Props) {
                 variantImages.every((img: string) => img === variantImages[0]);
               return (
                 <tr key={p._id} className="border-t hover:bg-gray-50">
-                  <td className="p-2 align-top border">
-                    <div className="font-semibold">{p.name}</div>
-                    <div className="font-semibold">{p.description}</div>
+                  <td className="p-2 align-middle border">
+                    <div className="font-bold">{p.name}</div>
+                    <div className="font-medium text-sm">{p.description}</div>
                   </td>
-                  <td className="p-2 align-top border">
-                    {p.category?.main}
-                    {p.category?.sub ? ` / ${p.category.sub}` : ""}
+                  <td className="p-2 align-middle border">
+                    <p className="text-lg font-extrabold">{p.category?.main}</p>
+                    <p className="text-sm">{p.category?.sub ? ` / ${p.category.sub}` : ""}</p>
                   </td>
-                  <td className="p-2 align-top text-sm border">
+                  <td className="p-2 align-middle text-sm border">
                     {variants.length > 0 ? (
                       allSameImages ? (
                         <div className="flex flex-col gap-2">
@@ -147,10 +147,17 @@ export default async function ProductsPage({ searchParams }: Props) {
                       <div className="text-gray-500">No Variants</div>
                     )}
                   </td>
-                  <td className="p-2 align-top text-sm border">
-                    {new Date(p.createdAt).toLocaleString()}
+                  <td className="p-2 text-lg border align-middle">
+                    <div className="flex flex-col gap-1">
+                      <span className="font-bold">
+                        {new Date(p.createdAt).toLocaleDateString()}
+                      </span>
+                      <span className="font-semibold text-gray-600">
+                        {new Date(p.createdAt).toLocaleTimeString()}
+                      </span>
+                    </div>
                   </td>
-                  <td className="p-2 align-top border">
+                  <td className="p-2 align-middle border">
                     <ProductListButtons productId={String(p._id)} />
                   </td>
                 </tr>
